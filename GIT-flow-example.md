@@ -60,7 +60,12 @@ git checkout -b master -t remotes/official/master # Creates a new branch as a co
 git push my_fork master # Pushes the new code to our repository
 ```
 
-If you already have a "master" branch locally, you can create a new branch using another name and push it instead. Through time, your local repository can become a mess, full of unused branches, so clean them often. If your current master branch has nothing that you want to keep, you can simply overwrite it with the contents of the remote official using:
+If you already have a "master" branch locally, you can create a new branch using another name and push it instead, to send a local branch to a remote branch with a different name, you will have to specify it better:
+```
+git push my_fork <local-branch-name>:<remote-branch-name>
+```
+
+ Through time, your local repository can become a mess, full of unused branches, so clean them often. If your current master branch has nothing that you want to keep, you can simply overwrite it with the contents of the remote official using:
 ```sh
 # In master, remotes fetched
 git reset --hard remotes/official/master
